@@ -10,7 +10,7 @@
 	c. The variable should be defined under `/modules/PROVIDER/SERVICE/variables.tf`
 5. Where possible, new services - whether directly used for a finding or needed to configure a service to generate a finding, should not be created when not necessary for configured findings. This can be done via:
 	a. `resource` blocks can be programmatically enabled/disabled using the `count` parameter
-	b. arguments should be nullable, using expressions based on the finding variable
+	b. arguments should be nullable, using expressions (`for_each`) based on the finding variable
 	c. All services are commented out of `/sadcloud/main.tf` by default
 6. NOTE: For AWS services that require a VPC, use the `network` module, to share a VPC across sadcloud. To use the `network` module, ensure:
     a. In `sadcloud/main.tf`, the necessary variables are set in the service module, from `module.network.VARIABLE`
